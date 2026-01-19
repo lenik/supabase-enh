@@ -1,0 +1,79 @@
+.TH SUPABASE-GEN 1 "January 2026" "supabase-enh 1.0.0" "User Commands"
+.SH NAME
+supabase-gen \- Run code generation tools
+.SH SYNOPSIS
+.B supabase gen
+[\fIOPTIONS\fR] \fICOMMAND\fR [\fIARGS\fR...]
+.SH DESCRIPTION
+The gen command provides code generation tools for your Supabase project. It can generate TypeScript types from your database schema, create JWT tokens for API access, and generate signing keys for authentication.
+.SH COMMANDS
+.TP
+.B bearer-jwt
+Generate a Bearer Auth JWT for accessing Data API. Creates a temporary JWT token for testing API endpoints.
+.TP
+.B signing-key
+Generate a JWT signing key. Creates cryptographic keys used for JWT token signing and verification.
+.TP
+.B types
+Generate types from Postgres schema. Creates TypeScript type definitions based on your database tables and views.
+.SH OPTIONS
+.TP
+.B \-h, \-\-help
+Show help information for the gen command
+.SH GLOBAL OPTIONS
+.TP
+.B \-\-create\-ticket
+Create a support ticket for any CLI error
+.TP
+.B \-\-debug
+Output debug logs to stderr
+.TP
+.B \-\-dns\-resolver \fI[ native | https ]\fR
+Lookup domain names using the specified resolver (default: native)
+.TP
+.B \-\-experimental
+Enable experimental features
+.TP
+.B \-\-network\-id \fISTRING\fR
+Use the specified docker network instead of a generated one
+.TP
+.B \-o, \-\-output \fI[ env | pretty | json | toml | yaml ]\fR
+Output format of status variables (default: pretty)
+.TP
+.B \-\-profile \fISTRING\fR
+Use a specific profile for connecting to Supabase API (default: "supabase")
+.TP
+.B \-\-workdir \fISTRING\fR
+Path to a Supabase project directory
+.TP
+.B \-\-yes
+Answer yes to all prompts
+.SH EXAMPLES
+.TP
+Generate TypeScript types from local database:
+.B supabase gen types typescript --local
+.TP
+Generate types from remote database:
+.B supabase gen types typescript --project-id your-project-id
+.TP
+Generate a Bearer JWT:
+.B supabase gen bearer-jwt --project-ref your-project-ref
+.TP
+Generate signing key:
+.B supabase gen signing-key
+.SH FILES
+.TP
+.I ./types/supabase.ts
+Generated TypeScript type definitions (default output location)
+.SH SEE ALSO
+.BR supabase (1),
+.BR supabase-db (1),
+.BR supabase-migration (1)
+.SH AUTHOR
+This manual page was created by Lenik <supabase-enh@bodz.net> for the supabase-enh package.
+.SH COPYRIGHT
+Copyright (C) 2026 Lenik <supabase-enh@bodz.net>
+
+This is free software; see the source for copying conditions. There is NO warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+This program is licensed under the GNU General Public License version 3 or later.

@@ -1,0 +1,27 @@
+Source: supabase-enh
+Section: utils
+Priority: optional
+Maintainer: Lenik <supabase-enh@bodz.net>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.6.0
+Homepage: https://github.com/supabase/cli
+Vcs-Git: https://github.com/supabase/cli.git
+Rules-Requires-Root: no
+
+Package: supabase-enh
+Architecture: all
+Depends: ${misc:Depends}
+Recommends: supabase
+Description: Enhanced shell completion for Supabase CLI
+ This package provides enhanced shell completion support for the Supabase CLI
+ tool across multiple shells including bash, zsh, fish, and PowerShell.
+ .
+ The completion scripts provide intelligent auto-completion for Supabase CLI
+ commands, subcommands, flags, and arguments, making it easier to work with
+ Supabase projects from the command line.
+ .
+ Supported shells:
+  - Bash (bash-completion framework)
+  - Zsh (with compdef support)
+  - Fish (native fish completion)
+  - PowerShell (cross-platform support)

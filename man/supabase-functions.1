@@ -1,0 +1,94 @@
+.TH SUPABASE-FUNCTIONS 1 "January 2026" "supabase-enh 1.0.0" "User Commands"
+.SH NAME
+supabase-functions \- Manage Supabase Edge functions
+.SH SYNOPSIS
+.B supabase functions
+[\fIOPTIONS\fR] \fICOMMAND\fR [\fIARGS\fR...]
+.SH DESCRIPTION
+The functions command allows you to manage Supabase Edge functions, which are server-side TypeScript functions that run on Supabase's global edge network. Edge functions enable you to run custom logic close to your users for optimal performance.
+.SH COMMANDS
+.TP
+.B delete
+Delete a Function from Supabase. Removes the function from your project permanently.
+.TP
+.B deploy
+Deploy a Function to Supabase. Uploads your local function code to the Supabase platform.
+.TP
+.B download
+Download a Function from Supabase. Retrieves function code from your remote project to local filesystem.
+.TP
+.B list
+List all Functions in Supabase. Shows all functions deployed in your project.
+.TP
+.B new
+Create a new Function locally. Generates a new function template in your local project.
+.TP
+.B serve
+Serve all Functions locally. Starts a local development server for testing functions.
+.SH OPTIONS
+.TP
+.B \-h, \-\-help
+Show help information for the functions command
+.SH GLOBAL OPTIONS
+.TP
+.B \-\-create\-ticket
+Create a support ticket for any CLI error
+.TP
+.B \-\-debug
+Output debug logs to stderr
+.TP
+.B \-\-dns\-resolver \fI[ native | https ]\fR
+Lookup domain names using the specified resolver (default: native)
+.TP
+.B \-\-experimental
+Enable experimental features
+.TP
+.B \-\-network\-id \fISTRING\fR
+Use the specified docker network instead of a generated one
+.TP
+.B \-o, \-\-output \fI[ env | pretty | json | toml | yaml ]\fR
+Output format of status variables (default: pretty)
+.TP
+.B \-\-profile \fISTRING\fR
+Use a specific profile for connecting to Supabase API (default: "supabase")
+.TP
+.B \-\-workdir \fISTRING\fR
+Path to a Supabase project directory
+.TP
+.B \-\-yes
+Answer yes to all prompts
+.SH EXAMPLES
+.TP
+Create a new function:
+.B supabase functions new my-function
+.TP
+Serve functions locally:
+.B supabase functions serve
+.TP
+Deploy a function:
+.B supabase functions deploy my-function
+.TP
+List all functions:
+.B supabase functions list
+.TP
+Delete a function:
+.B supabase functions delete my-function
+.SH FILES
+.TP
+.I ./supabase/functions/
+Directory containing Edge function source code
+.TP
+.I ./supabase/functions/function-name/index.ts
+Main function entry point
+.SH SEE ALSO
+.BR supabase (1),
+.BR supabase-secrets (1),
+.BR supabase-projects (1)
+.SH AUTHOR
+This manual page was created by Lenik <supabase-enh@bodz.net> for the supabase-enh package.
+.SH COPYRIGHT
+Copyright (C) 2026 Lenik <supabase-enh@bodz.net>
+
+This is free software; see the source for copying conditions. There is NO warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+This program is licensed under the GNU General Public License version 3 or later.

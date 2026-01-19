@@ -1,0 +1,100 @@
+.TH SUPABASE-MIGRATION 1 "January 2026" "supabase-enh 1.0.0" "User Commands"
+.SH NAME
+supabase-migration \- Manage database migration scripts
+.SH SYNOPSIS
+.B supabase migration
+[\fIOPTIONS\fR] \fICOMMAND\fR [\fIARGS\fR...]
+.SH DESCRIPTION
+The migration command manages database migration scripts for your Supabase project. Migrations are SQL files that define incremental changes to your database schema, allowing you to version control your database structure and apply changes consistently across environments.
+.SH COMMANDS
+.TP
+.B down
+Resets applied migrations up to the last n versions. Rolls back database changes by undoing recent migrations.
+.TP
+.B fetch
+Fetch migration files from history table. Downloads migration records from your remote database's migration history.
+.TP
+.B list
+List local and remote migrations. Shows the status of all migration files and their application state.
+.TP
+.B new
+Create an empty migration script. Generates a new timestamped migration file for you to edit.
+.TP
+.B repair
+Repair the migration history table. Fixes inconsistencies in the migration tracking system.
+.TP
+.B squash
+Squash migrations to a single file. Combines multiple migration files into one for optimization.
+.TP
+.B up
+Apply pending migrations to local database. Executes all unapplied migration files against your local database.
+.SH ALIASES
+This command can also be invoked as:
+.B supabase migrations
+.SH OPTIONS
+.TP
+.B \-h, \-\-help
+Show help information for the migration command
+.SH GLOBAL OPTIONS
+.TP
+.B \-\-create\-ticket
+Create a support ticket for any CLI error
+.TP
+.B \-\-debug
+Output debug logs to stderr
+.TP
+.B \-\-dns\-resolver \fI[ native | https ]\fR
+Lookup domain names using the specified resolver (default: native)
+.TP
+.B \-\-experimental
+Enable experimental features
+.TP
+.B \-\-network\-id \fISTRING\fR
+Use the specified docker network instead of a generated one
+.TP
+.B \-o, \-\-output \fI[ env | pretty | json | toml | yaml ]\fR
+Output format of status variables (default: pretty)
+.TP
+.B \-\-profile \fISTRING\fR
+Use a specific profile for connecting to Supabase API (default: "supabase")
+.TP
+.B \-\-workdir \fISTRING\fR
+Path to a Supabase project directory
+.TP
+.B \-\-yes
+Answer yes to all prompts
+.SH EXAMPLES
+.TP
+Create a new migration:
+.B supabase migration new create_users_table
+.TP
+Apply pending migrations:
+.B supabase migration up
+.TP
+List migration status:
+.B supabase migration list
+.TP
+Rollback last 2 migrations:
+.B supabase migration down 2
+.TP
+Squash all migrations:
+.B supabase migration squash
+.SH FILES
+.TP
+.I ./supabase/migrations/
+Directory containing migration SQL files
+.TP
+.I ./supabase/migrations/YYYYMMDDHHMMSS_migration_name.sql
+Individual migration files with timestamp prefixes
+.SH SEE ALSO
+.BR supabase (1),
+.BR supabase-db (1),
+.BR supabase-gen (1)
+.SH AUTHOR
+This manual page was created by Lenik <supabase-enh@bodz.net> for the supabase-enh package.
+.SH COPYRIGHT
+Copyright (C) 2026 Lenik <supabase-enh@bodz.net>
+
+This is free software; see the source for copying conditions. There is NO warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+This program is licensed under the GNU General Public License version 3 or later.

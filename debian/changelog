@@ -1,0 +1,12 @@
+supabase-enh (1.0.0-1) unstable; urgency=medium
+
+  * Initial release of Supabase CLI completion enhancements
+  * Added bash completion support with advanced directive handling
+  * Added zsh completion with compdef integration
+  * Added fish shell completion with native fish support
+  * Added PowerShell completion for cross-platform usage
+  * Supports all major Supabase CLI commands and subcommands
+  * Intelligent flag and argument completion
+  * Compatible with bash-completion framework
+
+ -- Lenik (谢继雷) <lenik@bodz.net>  Sun, 19 Jan 2026 13:41:00 +0800

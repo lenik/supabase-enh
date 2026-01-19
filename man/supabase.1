@@ -1,0 +1,345 @@
+.TH SUPABASE 1 "January 2026" "supabase-enh 1.0.0" "User Commands"
+.SH NAME
+supabase \- Supabase CLI for managing Supabase projects
+.SH SYNOPSIS
+.B supabase
+[\fIOPTIONS\fR] \fICOMMAND\fR [\fIARGS\fR...]
+.SH DESCRIPTION
+The Supabase CLI is a command-line tool for managing Supabase projects, databases, functions, and deployments. It provides a comprehensive interface for local development, project management, and cloud operations.
+
+Supabase is an open-source Firebase alternative that provides a Postgres database, authentication, instant APIs, edge functions, realtime subscriptions, and storage.
+.SH GLOBAL OPTIONS
+.TP
+.B \-\-create\-ticket
+Create a support ticket for any CLI error
+.TP
+.B \-\-debug
+Output debug logs to stderr
+.TP
+.B \-\-dns\-resolver \fI[ native | https ]\fR
+Lookup domain names using the specified resolver (default: native)
+.TP
+.B \-\-experimental
+Enable experimental features
+.TP
+.B \-h, \-\-help
+Show help information
+.TP
+.B \-\-network\-id \fISTRING\fR
+Use the specified docker network instead of a generated one
+.TP
+.B \-o, \-\-output \fI[ env | pretty | json | toml | yaml ]\fR
+Output format of status variables (default: pretty)
+.TP
+.B \-\-profile \fISTRING\fR
+Use a specific profile for connecting to Supabase API (default: "supabase")
+.TP
+.B \-v, \-\-version
+Show version information
+.TP
+.B \-\-workdir \fISTRING\fR
+Path to a Supabase project directory
+.TP
+.B \-\-yes
+Answer yes to all prompts
+.SH COMMANDS
+.SS Project Management
+.TP
+.B init
+Initialize a local project. Creates supabase/config.toml and project structure.
+.RS
+.B Flags:
+.br
+\fB\-\-force\fR \- Overwrite existing supabase/config.toml
+.br
+\fB\-i, \-\-interactive\fR \- Enable interactive mode to configure IDE settings
+.br
+\fB\-\-use\-orioledb\fR \- Use OrioleDB storage engine for Postgres
+.RE
+.TP
+.B start
+Start the local Supabase stack including Postgres, PostgREST, GoTrue, and other services.
+.TP
+.B stop
+Stop the local Supabase stack and all running containers.
+.TP
+.B status
+Show status of the local Supabase stack and service endpoints.
+.TP
+.B link
+Link to a remote Supabase project for synchronization.
+.TP
+.B unlink
+Unlink from a remote Supabase project.
+.TP
+.B login
+Authenticate with Supabase using access token or interactive login.
+.TP
+.B logout
+Log out of Supabase and clear stored credentials.
+
+.SS Database Management
+.TP
+.B db
+Manage the local Postgres database.
+.RS
+.B Subcommands:
+.br
+\fBbranch\fR \- Manage database branches
+.br
+\fBdiff\fR \- Show schema differences
+.br
+\fBdump\fR \- Dump database schema and data
+.br
+\fBlint\fR \- Lint database schema
+.br
+\fBpush\fR \- Push local schema changes to remote
+.br
+\fBremote\fR \- Manage remote database
+.br
+\fBreset\fR \- Reset local database
+.br
+\fBstart\fR \- Start local database
+.br
+\fBstop\fR \- Stop local database
+.RE
+.TP
+.B migration
+Manage database migrations.
+.RS
+.B Subcommands:
+.br
+\fBlist\fR \- List all migrations
+.br
+\fBnew\fR \- Create a new migration
+.br
+\fBrepair\fR \- Repair migration history
+.br
+\fBsquash\fR \- Squash migrations into a single file
+.br
+\fBup\fR \- Apply pending migrations
+.RE
+.TP
+.B gen
+Run code generation tools.
+.RS
+.B Subcommands:
+.br
+\fBbearer\-jwt\fR \- Generate a Bearer Auth JWT for accessing Data API
+.br
+\fBsigning\-key\fR \- Generate a JWT signing key
+.br
+\fBtypes\fR \- Generate types from Postgres schema
+.RE
+.TP
+.B postgres-config
+Manage Postgres database configuration settings.
+.TP
+.B snippets
+Manage Supabase SQL snippets for reusable code.
+
+.SS Functions and Edge Computing
+.TP
+.B functions
+Manage Supabase Edge functions.
+.RS
+.B Subcommands:
+.br
+\fBdelete\fR \- Delete a function
+.br
+\fBdeploy\fR \- Deploy a function
+.br
+\fBdownload\fR \- Download a function
+.br
+\fBlist\fR \- List all functions
+.br
+\fBnew\fR \- Create a new function
+.br
+\fBserve\fR \- Serve functions locally
+.RE
+
+.SS Authentication and Security
+.TP
+.B secrets
+Manage Supabase secrets.
+.RS
+.B Subcommands:
+.br
+\fBlist\fR \- List all secrets
+.br
+\fBset\fR \- Set a secret value
+.br
+\fBunset\fR \- Unset a secret
+.RE
+.TP
+.B sso
+Manage Single Sign-On (SSO) authentication for projects.
+.TP
+.B ssl-enforcement
+Manage SSL enforcement configuration.
+.TP
+.B encryption
+Manage encryption keys of Supabase projects.
+
+.SS Storage
+.TP
+.B storage
+Manage Supabase Storage objects and buckets.
+
+.SS Network and Domains
+.TP
+.B domains
+Manage custom domain names for Supabase projects.
+.TP
+.B vanity-subdomains
+Manage vanity subdomains for Supabase projects.
+.TP
+.B network-bans
+Manage network bans for security.
+.TP
+.B network-restrictions
+Manage network restrictions and access controls.
+
+.SS Organization Management
+.TP
+.B orgs
+Manage Supabase organizations and memberships.
+.TP
+.B projects
+Manage Supabase projects.
+.RS
+.B Subcommands:
+.br
+\fBcreate\fR \- Create a new project
+.br
+\fBdelete\fR \- Delete a project
+.br
+\fBlist\fR \- List all projects
+.RE
+.TP
+.B config
+Manage Supabase project configurations.
+
+.SS Backup and Branching
+.TP
+.B backups
+Manage Supabase physical backups.
+.TP
+.B branches
+Manage Supabase preview branches for development.
+
+.SS Development and Testing
+.TP
+.B bootstrap
+Bootstrap a Supabase project from a starter template.
+.RS
+.B Flags:
+.br
+\fB\-p, \-\-password\fR \- Password to your remote Postgres database
+.RE
+.TP
+.B test
+Run tests for your Supabase project.
+.TP
+.B seed
+Seed your local database with sample data.
+.TP
+.B services
+Manage Supabase services and their configurations.
+.TP
+.B inspect
+Inspect your Supabase project for issues and optimizations.
+
+.SS Additional Commands
+.TP
+.B completion
+Generate autocompletion script for the specified shell (bash, zsh, fish, powershell).
+.TP
+.B help
+Show help about any command.
+
+.SH EXAMPLES
+.TP
+Initialize a new project:
+.B supabase init
+
+.TP
+Start local development environment:
+.B supabase start
+
+.TP
+Create a new migration:
+.B supabase migration new create_users_table
+
+.TP
+Deploy a function:
+.B supabase functions deploy my-function
+
+.TP
+Generate TypeScript types:
+.B supabase gen types typescript --local
+
+.TP
+Link to remote project:
+.B supabase link --project-ref your-project-ref
+
+.SH FILES
+.TP
+.I ~/.supabase/
+User configuration directory
+.TP
+.I ./supabase/
+Project configuration directory
+.TP
+.I ./supabase/config.toml
+Project configuration file
+.TP
+.I ./supabase/migrations/
+Database migration files
+.TP
+.I ./supabase/functions/
+Edge function source code
+
+.SH ENVIRONMENT VARIABLES
+.TP
+.B SUPABASE_ACCESS_TOKEN
+Access token for Supabase API authentication
+.TP
+.B SUPABASE_DB_PASSWORD
+Password for local database connection
+.TP
+.B SUPABASE_INTERNAL_HOST
+Internal host for local development
+.TP
+.B SUPABASE_ACTIVE_HELP
+Enable or disable active help in completions
+
+.SH EXIT STATUS
+.TP
+.B 0
+Success
+.TP
+.B 1
+General error
+.TP
+.B 2
+Command line usage error
+
+.SH SEE ALSO
+.BR docker (1),
+.BR psql (1),
+.BR curl (1)
+
+Online documentation: https://supabase.com/docs/guides/cli
+
+.SH AUTHOR
+Supabase CLI is developed by Supabase Inc.
+
+This manual page was created by Lenik <supabase-enh@bodz.net> for the supabase-enh package.
+
+.SH COPYRIGHT
+Copyright (C) 2026 Lenik <supabase-enh@bodz.net>
+
+This is free software; see the source for copying conditions. There is NO warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+This program is licensed under the GNU General Public License version 3 or later.

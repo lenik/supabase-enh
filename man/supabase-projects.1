@@ -1,0 +1,78 @@
+.TH SUPABASE-PROJECTS 1 "January 2026" "supabase-enh 1.0.0" "User Commands"
+.SH NAME
+supabase-projects \- Manage Supabase projects
+.SH SYNOPSIS
+.B supabase projects
+[\fIOPTIONS\fR] \fICOMMAND\fR [\fIARGS\fR...]
+.SH DESCRIPTION
+The projects command allows you to manage Supabase projects including creating, deleting, listing, and managing API keys for projects in your organization.
+.SH COMMANDS
+.TP
+.B api-keys
+List all API keys for a Supabase project. Shows service role keys, anon keys, and other project-specific API credentials.
+.TP
+.B create
+Create a new project on Supabase. Requires organization membership and appropriate permissions.
+.TP
+.B delete
+Delete a Supabase project. This is a destructive operation that cannot be undone.
+.TP
+.B list
+List all Supabase projects accessible to your account, organized by organization.
+.SH OPTIONS
+.TP
+.B \-h, \-\-help
+Show help information for the projects command
+.SH GLOBAL OPTIONS
+.TP
+.B \-\-create\-ticket
+Create a support ticket for any CLI error
+.TP
+.B \-\-debug
+Output debug logs to stderr
+.TP
+.B \-\-dns\-resolver \fI[ native | https ]\fR
+Lookup domain names using the specified resolver (default: native)
+.TP
+.B \-\-experimental
+Enable experimental features
+.TP
+.B \-\-network\-id \fISTRING\fR
+Use the specified docker network instead of a generated one
+.TP
+.B \-o, \-\-output \fI[ env | pretty | json | toml | yaml ]\fR
+Output format of status variables (default: pretty)
+.TP
+.B \-\-profile \fISTRING\fR
+Use a specific profile for connecting to Supabase API (default: "supabase")
+.TP
+.B \-\-workdir \fISTRING\fR
+Path to a Supabase project directory
+.TP
+.B \-\-yes
+Answer yes to all prompts
+.SH EXAMPLES
+.TP
+List all projects:
+.B supabase projects list
+.TP
+Create a new project:
+.B supabase projects create my-new-project
+.TP
+Get API keys for a project:
+.B supabase projects api-keys --project-ref your-project-ref
+.TP
+Delete a project:
+.B supabase projects delete --project-ref your-project-ref
+.SH SEE ALSO
+.BR supabase (1),
+.BR supabase-orgs (1),
+.BR supabase-link (1)
+.SH AUTHOR
+This manual page was created by Lenik <supabase-enh@bodz.net> for the supabase-enh package.
+.SH COPYRIGHT
+Copyright (C) 2026 Lenik <supabase-enh@bodz.net>
+
+This is free software; see the source for copying conditions. There is NO warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+This program is licensed under the GNU General Public License version 3 or later.

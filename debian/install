@@ -1,0 +1,17 @@
+bash/supabase usr/share/bash-completion/completions/
+zsh/supabase usr/share/zsh/site-functions/_supabase
+fish/supabase usr/share/fish/vendor_completions.d/supabase.fish
+powershell/supabase usr/share/powershell/Modules/supabase-completion/supabase.ps1
+man/supabase.1 usr/share/man/man1/
+man/supabase-projects.1 usr/share/man/man1/
+man/supabase-functions.1 usr/share/man/man1/
+man/supabase-db.1 usr/share/man/man1/
+man/supabase-migration.1 usr/share/man/man1/
+man/supabase-secrets.1 usr/share/man/man1/
+man/supabase-gen.1 usr/share/man/man1/
+man/symlinks/supabase.projects.1 usr/share/man/man1/
+man/symlinks/supabase.functions.1 usr/share/man/man1/
+man/symlinks/supabase.db.1 usr/share/man/man1/
+man/symlinks/supabase.migration.1 usr/share/man/man1/
+man/symlinks/supabase.secrets.1 usr/share/man/man1/
+man/symlinks/supabase.gen.1 usr/share/man/man1/

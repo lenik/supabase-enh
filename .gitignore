@@ -1,0 +1,49 @@
+# Build artifacts
+debian/supabase-enh/
+debian/.debhelper/
+debian/debhelper-build-stamp
+debian/files
+debian/supabase-enh.debhelper.log
+debian/supabase-enh.postinst.debhelper
+debian/supabase-enh.postrm.debhelper
+debian/supabase-enh.prerm.debhelper
+debian/supabase-enh.substvars
+
+# Package files
+*.deb
+*.dsc
+*.tar.gz
+*.tar.xz
+*.changes
+*.buildinfo
+
+# Backup files
+*~
+*.bak
+*.orig
+*.rej
+
+# Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*#
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.temp
+
+# Log files
+*.log
+
+# Compressed files
+*.zip
+*.tar
+*.gz
+*.bz2
+*.xz

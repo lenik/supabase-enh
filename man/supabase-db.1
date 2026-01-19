@@ -1,0 +1,101 @@
+.TH SUPABASE-DB 1 "January 2026" "supabase-enh 1.0.0" "User Commands"
+.SH NAME
+supabase-db \- Manage Postgres databases
+.SH SYNOPSIS
+.B supabase db
+[\fIOPTIONS\fR] \fICOMMAND\fR [\fIARGS\fR...]
+.SH DESCRIPTION
+The db command provides comprehensive database management capabilities for both local and remote Postgres databases in your Supabase project. It handles schema management, data operations, and synchronization between local and remote environments.
+.SH COMMANDS
+.TP
+.B diff
+Diffs the local database for schema changes. Compares your local database schema with migration files to identify differences.
+.TP
+.B dump
+Dumps data or schemas from the remote database. Exports database structure and/or data for backup or migration purposes.
+.TP
+.B lint
+Checks local database for typing errors. Validates your database schema for common issues and type safety.
+.TP
+.B pull
+Pull schema from the remote database. Downloads the current schema from your remote Supabase project to local migration files.
+.TP
+.B push
+Push new migrations to the remote database. Applies local migration files to your remote Supabase database.
+.TP
+.B reset
+Resets the local database to current migrations. Drops and recreates the local database using existing migration files.
+.TP
+.B start
+Starts local Postgres database. Initializes and runs a local Postgres instance for development.
+.SH OPTIONS
+.TP
+.B \-h, \-\-help
+Show help information for the db command
+.SH GLOBAL OPTIONS
+.TP
+.B \-\-create\-ticket
+Create a support ticket for any CLI error
+.TP
+.B \-\-debug
+Output debug logs to stderr
+.TP
+.B \-\-dns\-resolver \fI[ native | https ]\fR
+Lookup domain names using the specified resolver (default: native)
+.TP
+.B \-\-experimental
+Enable experimental features
+.TP
+.B \-\-network\-id \fISTRING\fR
+Use the specified docker network instead of a generated one
+.TP
+.B \-o, \-\-output \fI[ env | pretty | json | toml | yaml ]\fR
+Output format of status variables (default: pretty)
+.TP
+.B \-\-profile \fISTRING\fR
+Use a specific profile for connecting to Supabase API (default: "supabase")
+.TP
+.B \-\-workdir \fISTRING\fR
+Path to a Supabase project directory
+.TP
+.B \-\-yes
+Answer yes to all prompts
+.SH EXAMPLES
+.TP
+Start local database:
+.B supabase db start
+.TP
+Reset local database:
+.B supabase db reset
+.TP
+Check for schema differences:
+.B supabase db diff
+.TP
+Pull remote schema:
+.B supabase db pull
+.TP
+Push migrations to remote:
+.B supabase db push
+.TP
+Dump remote database:
+.B supabase db dump --data-only
+.SH FILES
+.TP
+.I ./supabase/migrations/
+Directory containing database migration files
+.TP
+.I ./supabase/config.toml
+Project configuration including database settings
+.SH SEE ALSO
+.BR supabase (1),
+.BR supabase-migration (1),
+.BR supabase-gen (1),
+.BR psql (1)
+.SH AUTHOR
+This manual page was created by Lenik <supabase-enh@bodz.net> for the supabase-enh package.
+.SH COPYRIGHT
+Copyright (C) 2026 Lenik <supabase-enh@bodz.net>
+
+This is free software; see the source for copying conditions. There is NO warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+This program is licensed under the GNU General Public License version 3 or later.
